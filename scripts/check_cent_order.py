@@ -44,7 +44,7 @@ def parse_center(s):
 
 
 def main():
-    n_checked = n_ok = n_mismatch = n_unresolvable = 0
+    n_checked = n_ok = n_mismatch = n_unresolvable = n_corrected = 0
     mismatches = []
     for fp in sorted(glob.glob('data/**/*.yaml', recursive=True)):
         try:
@@ -89,6 +89,12 @@ def main():
                     break
             if not raw_cent or len(raw_cent) != len(classes):
                 n_unresolvable += 1
+                continue
+            if (d.get('hepdata_corrections') or {}).get('centrality'):
+                # a deliberate, stated departure from the table's centrality
+                # (audit_metadata reports it as a warning): ALICE 1664538's
+                # abscissae offset for display
+                n_corrected += 1
                 continue
             n_checked += 1
             # Positional correspondence: each raw entry must be the same
@@ -139,7 +145,7 @@ def main():
                                    [str(c) for c in classes[:3]],
                                    [str(c) for c in raw_cent[:3]]))
     print(f"checked={n_checked} ok={n_ok} mismatch={n_mismatch} "
-          f"unresolvable={n_unresolvable}", flush=True)
+          f"unresolvable={n_unresolvable} corrected={n_corrected}", flush=True)
     for fp, di, hf, listed, raw in mismatches:
         print(f"  MISMATCH {fp} doc{di} {hf}: listed={listed} raw={raw}",
               flush=True)
