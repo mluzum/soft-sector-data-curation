@@ -1,0 +1,863 @@
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: R_0_10.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy R vs m_T, 0-10% (Figure 2a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-10%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: R_10_20.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy R vs m_T, 10-20% (Figure 2b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: R_20_30.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy R vs m_T, 20-30% (Figure 2c)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: R_30_40.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy R vs m_T, 30-40% (Figure 2d)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: R_40_50.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy R vs m_T, 40-50% (Figure 2e)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: R_50_60.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy R vs m_T, 50-60% (Figure 2f)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: alpha_0_10.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy alpha vs m_T, 0-10% (Figure 3a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-10%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: alpha_10_20.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy alpha vs m_T, 10-20% (Figure 3b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 10-20%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: alpha_20_30.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy alpha vs m_T, 20-30% (Figure 3c)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 20-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: alpha_30_40.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy alpha vs m_T, 30-40% (Figure 3d)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 30-40%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: alpha_40_50.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy alpha vs m_T, 40-50% (Figure 3e)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 40-50%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'
+---
+observable_type: femtoscopy
+inspire_id: '2806798'
+version: 1
+hepdata_file: alpha_50_60.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pion Levy alpha vs m_T, 50-60% (Figure 3f)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 50-60%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.248
+  - 0.273
+  - 0.3
+  - 0.326
+  - 0.354
+  - 0.381
+  - 0.41
+  - 0.438
+  - 0.466
+  - 0.495
+  - 0.524
+  - 0.553
+  - 0.582
+  - 0.611
+  - 0.64
+  - 0.67
+  - 0.699
+  - 0.728
+  - 0.758
+  - 0.787
+  - 0.817
+  - 0.847
+  - 0.876
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX arXiv:2407.08586: 1D Levy fits in Q = |q_LCMS|, pi+pi+ and pi-pi- together, Coulomb averaged over q_inv;
+    m_T bins at their m_T.'

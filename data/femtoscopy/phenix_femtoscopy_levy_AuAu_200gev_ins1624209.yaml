@@ -1,0 +1,319 @@
+observable_type: femtoscopy
+inspire_id: '1624209'
+version: 1
+hepdata_file: ppg194fig5.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pi-pi- Levy R vs <m_T>, 0-30% (Figure 5)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.236
+  - 0.252
+  - 0.269
+  - 0.286
+  - 0.304
+  - 0.322
+  - 0.34
+  - 0.358
+  - 0.377
+  - 0.395
+  - 0.414
+  - 0.433
+  - 0.452
+  - 0.471
+  - 0.49
+  - 0.509
+  - 0.529
+  - 0.548
+  - 0.567
+  - 0.587
+  - 0.606
+  - 0.626
+  - 0.645
+  - 0.665
+  - 0.684
+  - 0.704
+  - 0.724
+  - 0.743
+  - 0.773
+  - 0.812
+  - 0.852
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRC 97 064911: 1D Levy fits in Q = |q_LCMS|, each charge, 0-30%, fine m_T bins at their <m_T> (the header
+    of figure 5 reads R-hat; the caption and the paper: the Levy scale R).'
+---
+observable_type: femtoscopy
+inspire_id: '1624209'
+version: 1
+hepdata_file: ppg194fig5.yaml
+dv_index: 1
+hepdata_table_label: PHENIX pi+pi+ Levy R vs <m_T>, 0-30% (Figure 5)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_R
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.236
+  - 0.252
+  - 0.269
+  - 0.286
+  - 0.304
+  - 0.322
+  - 0.34
+  - 0.358
+  - 0.377
+  - 0.395
+  - 0.414
+  - 0.433
+  - 0.452
+  - 0.471
+  - 0.49
+  - 0.509
+  - 0.529
+  - 0.548
+  - 0.567
+  - 0.587
+  - 0.606
+  - 0.626
+  - 0.645
+  - 0.665
+  - 0.684
+  - 0.704
+  - 0.724
+  - 0.743
+  - 0.773
+  - 0.812
+  - 0.852
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRC 97 064911: 1D Levy fits in Q = |q_LCMS|, each charge, 0-30%, fine m_T bins at their <m_T> (the header
+    of figure 5 reads R-hat; the caption and the paper: the Levy scale R).'
+---
+observable_type: femtoscopy
+inspire_id: '1624209'
+version: 1
+hepdata_file: ppg194fig6.yaml
+dv_index: 0
+hepdata_table_label: PHENIX pi-pi- Levy alpha vs <m_T>, 0-30% (Figure 6)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.236
+  - 0.252
+  - 0.269
+  - 0.286
+  - 0.304
+  - 0.322
+  - 0.34
+  - 0.358
+  - 0.377
+  - 0.395
+  - 0.414
+  - 0.433
+  - 0.452
+  - 0.471
+  - 0.49
+  - 0.509
+  - 0.529
+  - 0.548
+  - 0.567
+  - 0.587
+  - 0.606
+  - 0.626
+  - 0.645
+  - 0.665
+  - 0.684
+  - 0.704
+  - 0.724
+  - 0.743
+  - 0.773
+  - 0.812
+  - 0.852
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRC 97 064911: 1D Levy fits in Q = |q_LCMS|, each charge, 0-30%, fine m_T bins at their <m_T> (the header
+    of figure 5 reads R-hat; the caption and the paper: the Levy scale R).'
+---
+observable_type: femtoscopy
+inspire_id: '1624209'
+version: 1
+hepdata_file: ppg194fig6.yaml
+dv_index: 1
+hepdata_table_label: PHENIX pi+pi+ Levy alpha vs <m_T>, 0-30% (Figure 6)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.16
+    max: 2.0
+observable: levy_parameters
+value_type: levy_alpha
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: mT
+  points:
+  - 0.236
+  - 0.252
+  - 0.269
+  - 0.286
+  - 0.304
+  - 0.322
+  - 0.34
+  - 0.358
+  - 0.377
+  - 0.395
+  - 0.414
+  - 0.433
+  - 0.452
+  - 0.471
+  - 0.49
+  - 0.509
+  - 0.529
+  - 0.548
+  - 0.567
+  - 0.587
+  - 0.606
+  - 0.626
+  - 0.645
+  - 0.665
+  - 0.684
+  - 0.704
+  - 0.724
+  - 0.743
+  - 0.773
+  - 0.812
+  - 0.852
+fit:
+  function: levy_1d
+  q_min: 0.015
+  q_max: 0.3
+  coulomb: Sinyukov-Bowler for a Levy source; times N (1 + eps Q)
+  q_range_note: chosen per m_T bin by a stability criterion (not stated); the curation uses 0.015-0.3 GeV, the range of the
+    paper's example fit at m_T 0.34 GeV (HEPData of 1624209, figure 3a)
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRC 97 064911: 1D Levy fits in Q = |q_LCMS|, each charge, 0-30%, fine m_T bins at their <m_T> (the header
+    of figure 5 reads R-hat; the caption and the paper: the Levy scale R).'

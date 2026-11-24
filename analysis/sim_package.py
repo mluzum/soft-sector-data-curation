@@ -26,7 +26,10 @@ The adapter contract, version ``ADAPTER_API = 1``::
 - 2D: ``Qn`` (n_events, n_species, n_harm, n_pt) complex with the counts
   in slot 0, ``pt_bin_edges`` (n_pt+1), ``masses``, ``species_names``,
   ``nsamples``, ``rap_max``; optional ``pdg_ids``, ``sum_pt``, ``sum_pt2``,
-  ``sum_mT``, ``cent_mult``, ``event_weights``.
+  ``sum_mT``, ``cent_mult``, ``event_weights``, ``hbt`` (a dict of the
+  HBT pair sums: ``num``, ``pairs``, ``N``, ``species``, ``rows``,
+  ``kt_edges``, ``phi_edges``, ``q``, ``q_weight``, ``q_directions``,
+  ``q_magnitudes``, ``q_shell_edges``, ``y_cut``; analysis.hbt.HBTSums).
 - 3D: ``Qn`` (n_events, n_eta, n_pt, n_harm) complex, ``eta_edges``,
   ``pt_edges``, ``cent_mult``, ``nsamples``, ``positives_only``; optional
   ``event_weights``, ``sum_pt``, ``sum_pt2``, ``sum_ET``.  Several species:
@@ -67,7 +70,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 _FIELDS_2D_REQUIRED = ("Qn", "pt_bin_edges", "masses", "species_names",
                        "nsamples", "rap_max")
 _FIELDS_2D_OPTIONAL = ("pdg_ids", "sum_pt", "sum_pt2", "sum_mT",
-                       "cent_mult", "event_weights", "species_nmax", "species_charge")
+                       "cent_mult", "event_weights", "species_nmax", "species_charge", "hbt")
 _FIELDS_3D_REQUIRED = ("Qn", "eta_edges", "pt_edges", "cent_mult",
                        "nsamples", "positives_only")
 _FIELDS_3D_OPTIONAL = ("event_weights", "sum_pt", "sum_pt2", "sum_ET")
@@ -247,6 +250,16 @@ def _build_2d(arrays: dict, where: str) -> QVectorData:
     kw["rap_max"] = float(kw["rap_max"])
     _check(kw["rap_max"] > 0, where, "rap_max must be > 0")
     _moments(kw, ("sum_pt", "sum_pt2", "sum_mT"), (n_ev, n_sp, n_pt), where)
+    if "hbt" in kw:
+        from analysis.hbt import HBTSums
+        h = kw["hbt"]
+        _check(isinstance(h, dict) and set(h) == set(HBTSums.FIELDS), where,
+               f"hbt: a dict of {', '.join(HBTSums.FIELDS)}")
+        try:
+            kw["hbt"] = HBTSums(**h)
+        except ValueError as e:
+            raise SimPackageError(f"{where}: {e}") from None
+        _check(kw["hbt"].n_events == n_ev, where, f"hbt sums for {kw['hbt'].n_events} events, Qn for {n_ev}")
     return QVectorData(sim_type="2d", **kw)
 
 

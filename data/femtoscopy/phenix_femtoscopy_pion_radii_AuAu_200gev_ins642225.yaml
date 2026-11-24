@@ -1,0 +1,991 @@
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3a.yaml
+dv_index: 3
+hepdata_table_label: PHENIX pi+pi+ R_side vs k_T, 0-30% (Figure 3a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3a.yaml
+dv_index: 6
+hepdata_table_label: PHENIX pi+pi+ R_out vs k_T, 0-30% (Figure 3a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3a.yaml
+dv_index: 9
+hepdata_table_label: PHENIX pi+pi+ R_long vs k_T, 0-30% (Figure 3a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3a.yaml
+dv_index: 12
+hepdata_table_label: PHENIX pi+pi+ R_out_over_R_side vs k_T, 0-30% (Figure 3a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out_over_R_side
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3b.yaml
+dv_index: 3
+hepdata_table_label: PHENIX pi-pi- R_side vs k_T, 0-30% (Figure 3b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_side
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3b.yaml
+dv_index: 6
+hepdata_table_label: PHENIX pi-pi- R_out vs k_T, 0-30% (Figure 3b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3b.yaml
+dv_index: 9
+hepdata_table_label: PHENIX pi-pi- R_long vs k_T, 0-30% (Figure 3b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_long
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig3b.yaml
+dv_index: 12
+hepdata_table_label: PHENIX pi-pi- R_out_over_R_side vs k_T, 0-30% (Figure 3b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-30%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out_over_R_side
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.36
+  - min: 0.36
+    max: 0.42
+  - min: 0.42
+    max: 0.48
+  - min: 0.48
+    max: 0.54
+  - min: 0.54
+    max: 0.6
+  - min: 0.6
+    max: 0.75
+  - min: 0.75
+    max: 1.0
+  - min: 1.0
+    max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: differential_kT
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 3a (pi+pi+) and 3b (pi-pi-) are the paper''s Fig. 2 left and right. k_T dependence at 0-30%.'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4a.yaml
+dv_index: 3
+hepdata_table_label: PHENIX pi+pi+ R_side vs centrality, 0.2<k_T<2.0 (Figure 4a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4a.yaml
+dv_index: 5
+hepdata_table_label: PHENIX pi+pi+ R_out vs centrality, 0.2<k_T<2.0 (Figure 4a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4a.yaml
+dv_index: 7
+hepdata_table_label: PHENIX pi+pi+ R_long vs centrality, 0.2<k_T<2.0 (Figure 4a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4a.yaml
+dv_index: 9
+hepdata_table_label: PHENIX pi+pi+ R_out_over_R_side vs centrality, 0.2<k_T<2.0 (Figure 4a)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi+
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out_over_R_side
+pair_type: pi+pi+
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4b.yaml
+dv_index: 3
+hepdata_table_label: PHENIX pi-pi- R_side vs centrality, 0.2<k_T<2.0 (Figure 4b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_side
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4b.yaml
+dv_index: 5
+hepdata_table_label: PHENIX pi-pi- R_out vs centrality, 0.2<k_T<2.0 (Figure 4b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4b.yaml
+dv_index: 7
+hepdata_table_label: PHENIX pi-pi- R_long vs centrality, 0.2<k_T<2.0 (Figure 4b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_long
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'
+---
+observable_type: femtoscopy
+inspire_id: '642225'
+version: 1
+hepdata_file: ppg021fig4b.yaml
+dv_index: 9
+hepdata_table_label: PHENIX pi-pi- R_out_over_R_side vs centrality, 0.2<k_T<2.0 (Figure 4b)
+collision_system:
+  energy_gev: 200.0
+  reaction: AU AU --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-15%
+  - 15-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  - 50-65%
+  - 65-92%
+  estimator:
+    name: BBC
+    observable: amplitude
+    detector: BBC
+  eta:
+  - min: -3.9
+    max: -3.0
+  - min: 3.0
+    max: 3.9
+particle_id:
+  species: pi-
+kinematic_range:
+  eta:
+    min: -0.35
+    max: 0.35
+  pT:
+    min: 0.2
+    max: 2.0
+observable: hbt_radii
+value_type: R_out_over_R_side
+pair_type: pi-pi-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 2.0
+fit:
+  function: gaussian_3d
+  q_max: 0.15
+  cross_terms: []
+  coulomb: core-halo (Bowler-Sinyukov)
+  q_range_note: not stated (fits over the measured range); the curation uses 0.15 GeV, as STAR
+dimensionality: integrated
+notes:
+  value: 'PHENIX PRL 93 152302: the core-halo (Sinyukov) fit columns; |eta| < 0.35, 0.2 < p < 2.0 GeV; no cross terms.  HEPData
+    figures 4a (pi+pi+) and 4b (pi-pi-) are the paper''s Fig. 3 left and right. Centrality dependence at 0.2 < k_T < 2.0 GeV
+    (<k_T> 0.45).'

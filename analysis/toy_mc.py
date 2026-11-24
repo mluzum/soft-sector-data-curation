@@ -1072,3 +1072,72 @@ def record_mean_pt(species='charged', eta=(-0.5, 0.5), pt=(0.15, 3.0),
         centrality=dict(classes=list(cent_classes),
                         eta=[dict(min=-3.9, max=-3.0), dict(min=3.0, max=3.9)]),
     )
+
+
+# ── femtoscopy: per-event HBT pair sums from toy emission points ─────────────
+
+def make_hbt_sums(events, truth, source, kt_edges=(0.15, 0.25, 0.35, 0.45, 0.60),
+                  n_phi=12, q_mags=None, seed=7, harmonic=2):
+    """analysis.hbt.HBTSums of the toy events' pions, as the chain writes
+    them: each pion an emission point x = (a, b, c) (fm, in its own LCMS)
+    drawn from a Gaussian of covariance ``source(pt, dphi)`` ([n, 3, 3]
+    fm^2, dphi the pion's azimuth relative to the event's Psi_harmonic), so
+    C - 1 = exp(-q.Sigma.q / hbarc^2) for one covariance; per event, K_T
+    bin and lab azimuth bin, num = |S(q)|^2 - N and pairs = N (N - 1).  The
+    toy samples hold positive charges only: one row, pi+."""
+    from analysis import hbt
+    qp = hbt.q_points(hbt.DEFAULT_Q_MAGNITUDES if q_mags is None else q_mags)
+    q = qp['q'] / hbt.HBARC
+    kt = np.asarray(kt_edges, dtype=float)
+    ph = np.linspace(-np.pi, np.pi, n_phi + 1)
+    K, F, nq = len(kt) - 1, n_phi, len(q)
+    ipi = SPECIES_NAMES.index('pion')
+    rng = np.random.default_rng(seed)
+    num = np.zeros((len(events), 1, K, F, nq))
+    N = np.zeros((len(events), 1, K, F))
+    psi = truth['psi'].get(harmonic) if harmonic in truth['psi'] else None
+    for e, ev in enumerate(events):
+        sel = (ev['species_idx'] == ipi) & (ev['pt'] >= kt[0]) & (ev['pt'] < kt[-1])
+        pt, phi = ev['pt'][sel], np.angle(np.exp(1j * ev['phi'][sel]))
+        dphi = phi - (psi[e] if psi is not None else 0.0)
+        cov = source(pt, dphi)
+        x = np.einsum('nij,nj->ni', np.linalg.cholesky(cov), rng.standard_normal((len(pt), 3)))
+        k = np.clip(np.searchsorted(kt, pt, side='right') - 1, 0, K - 1)
+        f = np.clip(np.searchsorted(ph, phi, side='right') - 1, 0, F - 1)
+        cell = k * F + f
+        ex = np.exp(1j * (x @ q.T))                                   # [n, nq]
+        S = np.zeros((K * F, nq), complex)
+        np.add.at(S, cell, ex)
+        n = np.bincount(cell, minlength=K * F).astype(float)
+        num[e, 0] = (np.abs(S) ** 2 - n[:, None]).reshape(K, F, nq)
+        N[e, 0] = n.reshape(K, F)
+    return hbt.HBTSums(num=num.astype(np.float32), pairs=N * (N - 1), N=N, species=[211], rows=[[1]],
+                       kt_edges=kt, phi_edges=ph, y_cut=truth['cfg'].rap_max, **qp)
+
+
+def record_femtoscopy(value_type='R_out', kt_bins=((0.15, 0.25), (0.25, 0.35), (0.35, 0.45), (0.45, 0.60)),
+                      fit=None, azimuthal=None, variable='kT', points=None,
+                      cent_classes=('0-30%', '30-100%')):
+    """A synthetic femtoscopy record (pi+pi+, LCMS): radii vs K_T bins, at
+    one K_T range (azimuthal quantities), or at angle bins (azimuthal R2)."""
+    rec = dict(observable_type='femtoscopy', value_type=value_type, pair_type='pi+pi+', frame='LCMS',
+               hepdata_file='toy.yaml', inspire_id='0', version=1,
+               particle_id=dict(species='pi+'),
+               kinematic_range=dict(eta=dict(min=-0.8, max=0.8), pT=dict(min=0.15, max=1.0)),
+               fit=dict(fit or dict(function='gaussian_3d', q_max=0.15)),
+               centrality=dict(classes=list(cent_classes),
+                               eta=[dict(min=-3.9, max=-3.0), dict(min=3.0, max=3.9)]))
+    if points is not None:
+        rec['pair_kT'] = dict(variable=variable, points=list(points))
+        rec['dimensionality'] = 'differential_kT'
+    elif len(kt_bins) == 1:
+        rec['pair_kT'] = dict(variable=variable, min=kt_bins[0][0], max=kt_bins[0][1])
+        rec['dimensionality'] = 'integrated'
+    else:
+        rec['pair_kT'] = dict(variable=variable, bins=[dict(min=a, max=b) for a, b in kt_bins])
+        rec['dimensionality'] = 'differential_kT'
+    if azimuthal is not None:
+        rec['azimuthal'] = dict(azimuthal)
+        if azimuthal.get('quantity') == 'R2':
+            rec['dimensionality'] = 'differential_phi'
+    return rec

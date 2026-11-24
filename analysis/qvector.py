@@ -57,6 +57,10 @@ class QVectorData:
     # the PDG-0 row, "other charged", makes 'charged' the sum of the
     # charged rows: analysis.species).
     species_charge: list | None = None
+    # Optional per-event HBT pair sums (analysis.hbt.HBTSums; the
+    # iEBE-MUSIC standard output's /grid/hbt_* and hbt_num, hbt_pairs,
+    # hbt_N): identical-pion correlation functions for femtoscopy records.
+    hbt: object | None = None
 
     def __post_init__(self):
         assert self.Qn.ndim == 4, f"Qn must be 4D [event, species, harmonic, pt], got shape {self.Qn.shape}"
@@ -90,6 +94,9 @@ class QVectorData:
             expected = (self.Qn.shape[0], self.Qn.shape[1], self.Qn.shape[3])
             assert self.sum_mT.shape == expected, \
                 f"sum_mT shape {self.sum_mT.shape} != (event, species, pt) {expected}"
+        if self.hbt is not None:
+            assert self.hbt.n_events == self.Qn.shape[0], \
+                f"HBT sums for {self.hbt.n_events} events, Qn for {self.Qn.shape[0]}"
 
     @property
     def n_events(self) -> int:
@@ -138,7 +145,8 @@ class QVectorData:
     def save(self, path):
         kw = dict(Qn=self.Qn, pt_bin_edges=self.pt_bin_edges,
                   masses=self.masses, nsamples=self.nsamples,
-                  sim_type=self.sim_type, rap_max=self.rap_max)
+                  sim_type=self.sim_type, rap_max=self.rap_max,
+                  species_names=np.asarray([str(x) for x in self.species_names]))
         if self.pdg_ids is not None:
             kw['pdg_ids'] = np.asarray(self.pdg_ids, dtype=int)
         for name in ('species_nmax', 'species_charge'):
@@ -154,6 +162,8 @@ class QVectorData:
             kw['sum_pt2'] = self.sum_pt2
         if self.sum_mT is not None:
             kw['sum_mT'] = self.sum_mT
+        if self.hbt is not None:
+            kw.update(self.hbt.to_arrays())
         np.savez_compressed(path, **kw)
 
     @classmethod
@@ -163,8 +173,10 @@ class QVectorData:
                   masses=data['masses'], nsamples=data['nsamples'],
                   sim_type=str(data['sim_type']),
                   rap_max=float(data.get('rap_max', 1.0)))
-        if 'species_names' in data:
-            kw['species_names'] = list(data['species_names'])
+        # (until November 2026 save() did not write the names, and load()
+        # could not rebuild the container)
+        kw['species_names'] = ([str(x) for x in data['species_names']] if 'species_names' in data
+                               else [f'species_{i}' for i in range(data['Qn'].shape[1])])
         if 'pdg_ids' in data:
             kw['pdg_ids'] = [int(x) for x in data['pdg_ids']]
         for name in ('species_nmax', 'species_charge'):
@@ -185,10 +197,10 @@ class QVectorData:
         smt = data.get('sum_mT')
         if smt is not None:
             kw['sum_mT'] = smt
-        obj = cls(**kw)
-        if 'species_names' not in data:
-            obj.species_names = [f'species_{i}' for i in range(obj.n_species)]
-        return obj
+        if 'hbt_num' in data:
+            from analysis.hbt import HBTSums
+            kw['hbt'] = HBTSums.from_arrays(data)
+        return cls(**kw)
 
 
 def _summed_area(Q):

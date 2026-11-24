@@ -14,7 +14,7 @@ The pipeline reads those fields and applies the record's exact cuts to the
 simulation. A model is then compared with the data on the same footing,
 record by record, for any selection of measurements.
 
-- **10,346 records** from 202 publications (STAR, PHENIX, BRAHMS, PHOBOS,
+- **10,693 records** from 215 publications (STAR, PHENIX, BRAHMS, PHOBOS,
   ALICE, ATLAS, CMS), built from the HEPData tables in `hepdata_raw/`.
   **Every record can be computed from a simulation and compared with its
   data by the tools here**: it dispatches to a computation, its centrality
@@ -48,6 +48,10 @@ record by record, for any selection of measurements.
     (the ultra-central knee of ALICE, ATLAS and CMS);
   - radial-flow fluctuations: v0, v0(pT) and the [pT]-spectrum covariance
     from two pseudorapidity subevents;
+  - identical-pion femtoscopy: R_out, R_side, R_long vs pair k_T and
+    centrality, 1D Levy R and alpha, and radii relative to the second- and
+    third-order event planes (STAR, PHENIX, ALICE, CMS), from per-event
+    HBT pair sums of the simulation;
   - ratios between collision systems or energies (e.g. Ru+Ru / Zr+Zr,
     U+U / Au+Au) from two simulation sets, and between centralities,
     rapidity windows or species within one; observables of two systems

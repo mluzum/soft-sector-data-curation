@@ -1,0 +1,2055 @@
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data13.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}$ vs centrality, 0.2<k_T<0.3 (Table 13)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data14.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}$ vs centrality, 0.3<k_T<0.4 (Table 14)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data15.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}$ vs centrality, 0.4<k_T<0.5 (Table 15)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data16.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}$ vs centrality, 0.5<k_T<0.7 (Table 16)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data17.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}$ vs centrality, 0.2<k_T<0.3 (Table 17)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data18.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}$ vs centrality, 0.3<k_T<0.4 (Table 18)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data19.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}$ vs centrality, 0.4<k_T<0.5 (Table 19)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data20.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}$ vs centrality, 0.5<k_T<0.7 (Table 20)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data21.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{long,3}$ vs centrality, 0.2<k_T<0.3 (Table 21)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data22.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{long,3}$ vs centrality, 0.3<k_T<0.4 (Table 22)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data23.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{long,3}$ vs centrality, 0.4<k_T<0.5 (Table 23)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data24.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{long,3}$ vs centrality, 0.5<k_T<0.7 (Table 24)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data25.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}$ vs centrality, 0.2<k_T<0.3 (Table 25)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data26.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}$ vs centrality, 0.3<k_T<0.4 (Table 26)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data27.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}$ vs centrality, 0.4<k_T<0.5 (Table 27)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data28.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}$ vs centrality, 0.5<k_T<0.7 (Table 28)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: R2_n
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data29.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}/{R}^{2}_{side,0}$ vs centrality, 0.2<k_T<0.3 (Table 29)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data30.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}/{R}^{2}_{side,0}$ vs centrality, 0.3<k_T<0.4 (Table 30)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data31.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}/{R}^{2}_{side,0}$ vs centrality, 0.4<k_T<0.5 (Table 31)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data32.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{out,3}/{R}^{2}_{side,0}$ vs centrality, 0.5<k_T<0.7 (Table 32)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data33.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}/{R}^{2}_{side,0}$ vs centrality, 0.2<k_T<0.3 (Table 33)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data34.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}/{R}^{2}_{side,0}$ vs centrality, 0.3<k_T<0.4 (Table 34)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data35.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}/{R}^{2}_{side,0}$ vs centrality, 0.4<k_T<0.5 (Table 35)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data36.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{side,3}/{R}^{2}_{side,0}$ vs centrality, 0.5<k_T<0.7 (Table 36)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data37.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}/{R}^{2}_{side,0}$ vs centrality, 0.2<k_T<0.3 (Table 37)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.2
+  max: 0.3
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data38.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}/{R}^{2}_{side,0}$ vs centrality, 0.3<k_T<0.4 (Table 38)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.3
+  max: 0.4
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data39.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}/{R}^{2}_{side,0}$ vs centrality, 0.4<k_T<0.5 (Table 39)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.4
+  max: 0.5
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%
+---
+observable_type: femtoscopy
+inspire_id: '1664538'
+version: 1
+hepdata_file: data40.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion ${R}^{2}_{os,3}/{R}^{2}_{side,0}$ vs centrality, 0.5<k_T<0.7 (Table 40)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  - 5-10%
+  - 10-20%
+  - 20-30%
+  - 30-40%
+  - 40-50%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.15
+    max: 1.5
+observable: azimuthal_hbt
+value_type: R2_out_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  min: 0.5
+  max: 0.7
+fit:
+  function: gaussian_3d
+  q_max: 0.25
+  cross_terms:
+  - out_long
+  - out_side
+  - side_long
+  coulomb: Bowler-Sinyukov
+  q_range_note: not stated; the curation uses 0.25 GeV (ALICE 1384807)
+dimensionality: integrated
+notes:
+  value: 'ALICE PLB 785 320: radii relative to the third-order plane (pairs in one TPC half, the plane from the other), as
+    ALICE PRL 118 222301; amplitudes corrected for the plane resolution (0.6-0.7).  The table''s centrality abscissae are
+    offset for display: the classes 0-5 ... 40-50%.'
+azimuthal:
+  harmonic: 3
+  quantity: ratio
+  denominator: side
+  scale: 1.0
+  lambda: free
+  plane:
+    eta:
+      min: 0.0
+      max: 0.8
+    pT:
+      min: 0.2
+      max: 2.0
+hepdata_corrections:
+  centrality: the abscissae are the class centres 2.5, 7.5, ... 45 offset for display by up to +1.4 per k_T range (the paper's
+    Fig. 3); the classes 0-5, 5-10, 10-20, ... 40-50%

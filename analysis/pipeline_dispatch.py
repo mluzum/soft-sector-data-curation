@@ -1961,6 +1961,18 @@ def _wrap_event_fraction(data, w):
     return np.array([float(np.sum(w)) / (n * data['nref_per_event'])]) if n else np.array([np.nan])
 
 
+def prepare_femtoscopy_2d(container, params):
+    """Femtoscopy records: the container's per-event HBT pair sums reduced
+    to the record's pair type and K_T bins (analysis.hbt.prepare_2d)."""
+    from analysis import hbt
+    return hbt.prepare_2d(container, params)
+
+
+def _wrap_femtoscopy(data, w):
+    from analysis import hbt
+    return hbt.core(data, w)
+
+
 def _wrap_multi_cumulant(data, w):
     from analysis import multi_cumulants
     return multi_cumulants.core(data, w)
@@ -4302,6 +4314,12 @@ PIPELINE_DISPATCH = {
         "description": "higher moments of the event-by-event mean pT: c_n, k2, k3, gamma, Gamma, kappa "
                        "(analysis.pt_moments)",
     },
+    "femtoscopy": {
+        "core_fn": _wrap_femtoscopy,
+        "prepare_data_2d": prepare_femtoscopy_2d,
+        "prepare_data_3d": None,
+        "description": "identical-pion radii from per-event HBT pair sums (analysis.hbt)",
+    },
     "event_fraction": {
         "core_fn": _wrap_event_fraction,
         "prepare_data_2d": prepare_event_fraction,
@@ -4554,7 +4572,7 @@ SINGLE_ROW_KEYS = frozenset({
     'spectra_invariant_yield', 'dET_deta', 'sc_mn', 'nac_mn', 'radial_flow',
     'vn_cumulant_combination', 'v1_even_factorization', 'rho_vn2_pT', 'mode_coupling',
     'plane_corr_sp', 'plane_corr_ge', 'flow_vector_fluct', 'vn_mixed_plane', 'vn2_eta_partner', 'rnn_decorrelation',
-    'tn_four_plane', 'vn_3x2pc', 'multi_cumulant', 'pT_moments', 'event_fraction',
+    'tn_four_plane', 'vn_3x2pc', 'multi_cumulant', 'pT_moments', 'event_fraction', 'femtoscopy',
 })
 
 

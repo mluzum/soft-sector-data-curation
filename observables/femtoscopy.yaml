@@ -1,7 +1,14 @@
 observable_type: femtoscopy
 description: >
-  HBT / Bose-Einstein correlation measurements that extract source
-  size parameters (R_out, R_side, R_long) from two-particle correlations.
+  Identical-pion (HBT / Bose-Einstein) correlations: source radii in the
+  LCMS (R_out, R_side, R_long from 3D Gaussian fits), 1D Levy parameters
+  (R, alpha) in |q_LCMS|, and azimuthally sensitive radii relative to the
+  second- or third-order event plane.  Computed from per-event HBT pair
+  sums of the simulation (analysis/hbt.py; pipeline key femtoscopy): the
+  model's correlation function at the stored q points of each pair K_T
+  bin, fitted with the record's function over the record's q range
+  (without Coulomb, which the experiments remove, or a background).
+  lambda and R_inv (pair rest frame) are not computed.
 
 composes:
   - _common#collision_system
@@ -19,25 +26,67 @@ required_fields:
     type: string
     required: true
     description: >
-      One of: 'R_out', 'R_side', 'R_long', 'R_out_R_side', 'lambda',
-      'R_inv'
+      R_out | R_side | R_long | R_out_over_R_side (fm, from gaussian_3d);
+      R2_out | R2_side | R2_long | R2_out_side (fm^2, gaussian_3d; the
+      azimuthal quantities); levy_R (fm) | levy_alpha (levy_1d); lambda and
+      R_inv are curated but not computed.
     example: "R_out"
   pair_type:
     type: string
     required: true
-    description: "Identical particle pair (e.g. 'pi+pi+', 'pi-pi-', 'KK')."
-    example: "pi+pi+"
+    description: >
+      Like-sign pion pairs: 'pi+pi+', 'pi-pi-', or 'pi+-pi+-' (pi+pi+ and
+      pi-pi- pairs together).  A one-charge record uses a sum row of both
+      charges when the simulation stores no single-charge row (no Coulomb
+      or charge asymmetry in the model).
+    example: "pi+-pi+-"
+  pair_kT:
+    type: object
+    required: true
+    description: >
+      The pair transverse momentum: variable kT | mT (GeV; pions), and
+      either bins [{min, max}] (dimensionality differential_kT), one range
+      (min, max: integrated or differential_phi), or points (tabulated
+      <m_T> or <k_T> without edges, differential_kT).  The model sums its
+      single-particle K_T bins whose edges coincide with a record bin's and
+      interpolates linearly in m_T otherwise.  definition: vector
+      (|pT1 + pT2|/2) | scalar ((|pT1| + |pT2|)/2), documentation.
+    example: {variable: kT, bins: [{min: 0.15, max: 0.25}, {min: 0.25, max: 0.35}]}
+  fit:
+    type: object
+    required: true
+    description: >
+      function: gaussian_3d | levy_1d; q_max (GeV, |q| of the fit region)
+      and q_min (default 0); cross_terms: subset of [out_side, out_long,
+      side_long] fitted (gaussian_3d); coulomb (documentation: the
+      experiment's Coulomb treatment); q_range_note where the paper does
+      not state the range and the curation chose it.
+    example: {function: gaussian_3d, q_max: 0.15, cross_terms: [out_side]}
 
 optional_fields:
-  kT_range:
-    type: object
-    required: false
-    description: "Average transverse momentum of the pair [GeV/c]."
-    fields:
-      min: {type: float, required: true, example: 0.2}
-      max: {type: float, required: true, example: 0.3}
   frame:
     type: string
     required: false
-    description: "Reference frame. One of: 'LCMS', 'PRF' (pair rest frame)."
+    description: "LCMS (computed) or PRF (pair rest frame: not computed)."
     example: "LCMS"
+  azimuthal:
+    type: object
+    required: false
+    description: >
+      Radii relative to the event plane: harmonic 2 | 3; quantity R2 (R^2
+      at angle_bins [{min, max}] rad of phi - Psi_n, dimensionality
+      differential_phi) | R2_0 (the mean R^2_{mu,0}) | R2_n (R^2_{mu,n} =
+      <R^2_mu cos n phi>, sin for out_side) | ratio (scale x R^2_{mu,n} /
+      R^2_{denominator,0}); scale (e.g. 2 or -2 for 2 R^2_{s,2}/R^2_{s,0},
+      -2 R^2_{o,2}/R^2_{o,0}); denominator out | side | long; lambda
+      phi_average (fixed to the azimuthally integrated fit, STAR, PHENIX) |
+      free (ALICE); plane {eta, pT}: the charged-particle window of the
+      model's flow vector (the experiment's event-plane detector).  The
+      experiments' values are corrected for the event-plane resolution and
+      the bin width; the model uses its own flow-vector plane and corrects
+      its lab azimuth bins' width.
+  dv_index:
+    type: integer
+    required: false
+    description: "Index into the HEPData table's dependent_variables list."
+    example: 0

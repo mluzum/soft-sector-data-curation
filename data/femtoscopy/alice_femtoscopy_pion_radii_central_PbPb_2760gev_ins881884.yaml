@@ -1,0 +1,182 @@
+observable_type: femtoscopy
+inspire_id: '881884'
+version: 1
+hepdata_file: Table8.yaml
+dv_index: 0
+hepdata_table_label: ALICE pion R_out vs k_T, 0-5% (Table 8)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.14
+    max: 2.0
+observable: hbt_radii
+value_type: R_out
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.4
+  - min: 0.4
+    max: 0.5
+  - min: 0.5
+    max: 0.6
+  - min: 0.6
+    max: 0.7
+  - min: 0.7
+    max: 0.8
+  - min: 0.8
+    max: 1.0
+fit:
+  function: gaussian_3d
+  q_max: 0.3
+  cross_terms: []
+  coulomb: Bowler-Sinyukov, a spherical source of the mean of the three radii
+dimensionality: differential_kT
+notes:
+  value: 'ALICE PLB 696 328: pi+pi+ and pi-pi- averaged, |eta| < 0.8, k_T bins 0.2-0.3 ... 0.8-1.0 GeV, Bowler-Sinyukov, R_ol
+    set to zero, fit range 0-0.3 GeV (0.5 as a variation); single-particle pT range not stated (that of ALICE 1384807).'
+---
+observable_type: femtoscopy
+inspire_id: '881884'
+version: 1
+hepdata_file: Table8.yaml
+dv_index: 1
+hepdata_table_label: ALICE pion R_side vs k_T, 0-5% (Table 8)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.14
+    max: 2.0
+observable: hbt_radii
+value_type: R_side
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.4
+  - min: 0.4
+    max: 0.5
+  - min: 0.5
+    max: 0.6
+  - min: 0.6
+    max: 0.7
+  - min: 0.7
+    max: 0.8
+  - min: 0.8
+    max: 1.0
+fit:
+  function: gaussian_3d
+  q_max: 0.3
+  cross_terms: []
+  coulomb: Bowler-Sinyukov, a spherical source of the mean of the three radii
+dimensionality: differential_kT
+notes:
+  value: 'ALICE PLB 696 328: pi+pi+ and pi-pi- averaged, |eta| < 0.8, k_T bins 0.2-0.3 ... 0.8-1.0 GeV, Bowler-Sinyukov, R_ol
+    set to zero, fit range 0-0.3 GeV (0.5 as a variation); single-particle pT range not stated (that of ALICE 1384807).'
+---
+observable_type: femtoscopy
+inspire_id: '881884'
+version: 1
+hepdata_file: Table8.yaml
+dv_index: 2
+hepdata_table_label: ALICE pion R_long vs k_T, 0-5% (Table 8)
+collision_system:
+  energy_gev: 2760.0
+  reaction: PB PB --> PI PI X
+centrality:
+  classes:
+  - 0-5%
+  estimator:
+    name: V0M
+    observable: amplitude
+    detector: V0
+  eta:
+  - min: -3.7
+    max: -1.7
+  - min: 2.8
+    max: 5.1
+particle_id:
+  species: pi+ + pi-
+kinematic_range:
+  eta:
+    min: -0.8
+    max: 0.8
+  pT:
+    min: 0.14
+    max: 2.0
+observable: hbt_radii
+value_type: R_long
+pair_type: pi+-pi+-
+frame: LCMS
+pair_kT:
+  variable: kT
+  bins:
+  - min: 0.2
+    max: 0.3
+  - min: 0.3
+    max: 0.4
+  - min: 0.4
+    max: 0.5
+  - min: 0.5
+    max: 0.6
+  - min: 0.6
+    max: 0.7
+  - min: 0.7
+    max: 0.8
+  - min: 0.8
+    max: 1.0
+fit:
+  function: gaussian_3d
+  q_max: 0.3
+  cross_terms: []
+  coulomb: Bowler-Sinyukov, a spherical source of the mean of the three radii
+dimensionality: differential_kT
+notes:
+  value: 'ALICE PLB 696 328: pi+pi+ and pi-pi- averaged, |eta| < 0.8, k_T bins 0.2-0.3 ... 0.8-1.0 GeV, Bowler-Sinyukov, R_ol
+    set to zero, fit range 0-0.3 GeV (0.5 as a variation); single-particle pT range not stated (that of ALICE 1384807).'

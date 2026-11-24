@@ -179,7 +179,17 @@ The adapter imports numpy and its own readers, never this repository.
   highest harmonic stored per row (Qn above it must be zero: not stored); a
   record of a species with a lower one sees the container truncated there
   (iEBE-MUSIC standard output: 6 for Lambda and K0).  `species_charge` is
-  checked against the PDG ids (the PDG-0 row: non-zero);
+  checked against the PDG ids (the PDG-0 row: non-zero).  `hbt` (optional,
+  femtoscopy records): a dict of per-event HBT pair sums, `num` [E, R, K,
+  F, nq] (sum over the like-sign pairs i != j of a row of species, in a
+  single-particle K_T bin and lab azimuth bin, of cos(q.dx~), each particle
+  at (x_out - beta_T t, x_side, z) in its own LCMS), `pairs` [E, R, K, F]
+  (sum over the row's species of N (N - 1)), `N` [E, Sp, K, F], `species`
+  (PDG), `rows` [R, Sp], `kt_edges`, `phi_edges` (-pi .. pi), `q` [nq, 3]
+  GeV (out, side, long) = magnitude x direction (`q_directions`,
+  `q_magnitudes`, `q_shell_edges`), `q_weight` (the d^3q of each point) and
+  `y_cut`; raw over the oversamples like `Qn` (the iEBE-MUSIC standard
+  output's section 9; analysis/hbt.py);
 - 3D: `Qn`, `eta_edges`, `pt_edges`, `cent_mult`, `nsamples`,
   `positives_only` (required: it sets the charge factor); optional
   `event_weights`, `sum_pt`, `sum_pt2`, `sum_ET`.  Several species:

@@ -553,6 +553,43 @@ Fields that change dispatch:
   records (detector-level P(N_trk)) are not dispatched.  Percentile
   classes hold their width exactly (zero jackknife error).
   tests/test_event_fraction.py.
+- Identical-pion femtoscopy (`observable_type: femtoscopy`, key
+  `femtoscopy`, analysis/hbt.py): from per-event HBT pair sums (the 2D
+  container's optional `hbt`, the iEBE-MUSIC standard output's section 9:
+  per row of like-sign species, single-particle K_T bin = pair K_T in the
+  smoothness approximation, lab azimuth bin and q point of the particle's
+  own LCMS, num = sum_{i != j} cos(q.dx~), pairs = N (N - 1)), C - 1 =
+  sum_ev (w / nsamples^2) sum_F num / the same of pairs per class and
+  replicate, fitted at the stored q points with their d^3q weights over the
+  record's |q| range (`fit`: gaussian_3d with the record's `cross_terms`,
+  or levy_1d on the Lebedev average over directions), without Coulomb or a
+  background.  Azimuth bins are summed as these real values, never by
+  adding S across them (per-particle out/side; peripheral R_o, R_s 15-25%
+  high otherwise).  `pair_kT` bins on the model's K_T edges are summed;
+  others, and points, interpolated linearly in m_T between the bins'
+  pair-weighted <K_T>.  `azimuthal` {harmonic 2 | 3, quantity R2 (angle
+  bins) | R2_0 | R2_n | ratio, denominator, scale, lambda phi_average |
+  free, plane}: each event's azimuth bins weighted by exp(-i m (Phi_F -
+  Psi_n)), Psi_n from its charged flow vector in `plane`, m = n, 2n, 3n
+  (the planes' randomness samples the relative angle beyond the 12 bins'
+  Nyquist limit; a reconstruction with m = n alone left out the higher
+  harmonics of C and biased the amplitudes 5-20% in the toy), corrected
+  for the lab bin width by 1/sinc(m dPhi/2), C rebuilt at the angles and
+  fitted, R^2_{mu,n} = <R^2_mu cos n phi> (sin for out_side).  lambda and
+  R_inv are refused (the per-particle LCMS gives radii within 1-3% of
+  exact pairs, lambda 1-8% high); kaons and protons are not curated
+  (final-state models).  Fits are cached by the class's C(q), so the
+  records of one table fit once per class and replicate; the per-event
+  sums of a K_T unit are shared by the records that need them.  Records:
+  scripts/curate_hbt_pion_radii.py (STAR 664843, 635102, 1286656; PHENIX
+  642225, 1362210, 1279634, 1624209, 2806798; ALICE 881884, 1384807,
+  1512303, 1664538; CMS 2670243), each fit range from the paper or, where
+  not stated, the curation's choice in `fit.q_range_note`.
+  tests/test_toy_mc_hbt.py (a Gaussian source drawn per pion in its own
+  LCMS: the radii in every K_T bin and class; azimuthal oscillations of
+  R^2_side, R^2_out, R^2_os recovered from the container's own planes,
+  times the plane resolution; merged bins, interpolation, m_T bins and
+  points, a Levy C exact; the container block and refusals).
 - `centrality.slices` {within, eta, pT, efficiency}: slices of a second
   count within a percentile class of the estimator (ATLAS 2806288 Fig. 4
   and Aux. Fig. 4: N_ch slices of the FCal 0-1% and 0-0.5% events): a
@@ -691,6 +728,10 @@ Containers (`analysis/qvector.py`):
   harmonic per row): a record's prepare gets Qn truncated to its species'
   (`pipeline_dispatch.container_for_prepare_2d`), so a harmonic Lambda or K0
   does not store is missing, never Q_n = 0.  tests/test_standard_species_axis.py.
+- An optional `hbt` block on the 2D container (analysis.hbt.HBTSums):
+  per-event HBT pair sums for femtoscopy records (above); saved and loaded
+  with the container (until November 2026 `QVectorData.save` did not write
+  `species_names` and `load` could not rebuild a container).
 - **Simulation packages** (`analysis/sim_package.py`): `simulation.yaml` plus
   an external adapter returning the container arrays. `build_container`
   validates them. See docs/sim_interface.md §4.

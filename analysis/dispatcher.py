@@ -526,6 +526,44 @@ PT_MOMENTS_ENTRY = {
     'description': 'higher moments of the event-by-event mean pT: k2, k3, gamma, Gamma, kappa (analysis.pt_moments)',
 }
 
+FEMTOSCOPY_ENTRY = {
+    'compute': 'femtoscopy',
+    'requires': ['pair_type', 'pair_kT', 'fit.function', 'fit.q_max'],
+    'description': 'identical-pion radii from per-event HBT pair sums (analysis.hbt): 3D Gaussian, 1D Levy, '
+                   'azimuthally sensitive radii',
+}
+
+
+def _check_femtoscopy(record):
+    """Femtoscopy records the HBT sums compute: like-sign pions in the LCMS,
+    a fit function with its q range, pair K_T bins, a range or points; lambda
+    and R_inv refused (analysis.hbt.NOT_COMPUTED)."""
+    from analysis import hbt
+    if record.get('frame', 'LCMS') != 'LCMS':
+        raise ValueError(f"femtoscopy frame {record.get('frame')!r}: the HBT sums' q points are in the LCMS")
+    hbt.pair_species(record.get('pair_type'))
+    dim = record.get('dimensionality', 'integrated')
+    if dim not in ('integrated', 'differential_kT', 'differential_phi'):
+        raise ValueError(f"femtoscopy dimensionality {dim!r} (integrated | differential_kT | differential_phi)")
+    params = extract_measurement_params(record)
+    fm = params['femtoscopy']
+    kt = fm['pair_kT']
+    if not (kt.get('bins') or kt.get('points')):
+        raise ValueError("femtoscopy: pair_kT needs bins, a range (min, max) or points")
+    if kt.get('variable') not in ('kT', 'mT'):
+        raise ValueError(f"femtoscopy: pair_kT.variable {kt.get('variable')!r} (kT | mT)")
+    if dim == 'integrated' and len(kt.get('bins') or kt.get('points')) != 1:
+        raise ValueError("femtoscopy: an integrated record has one pair K_T range")
+    spec = hbt.spec_from_params(params)
+    az = spec.azimuthal
+    if dim == 'differential_phi' and (az is None or az[1] != 'R2'):
+        raise ValueError("femtoscopy: angle bins (differential_phi) are for azimuthal.quantity R2")
+    if az is not None and az[1] == 'R2' and dim != 'differential_phi':
+        raise ValueError("femtoscopy: azimuthal R2 at angles needs dimensionality differential_phi")
+    if az is not None and az[1] == 'R2' and len(kt.get('bins') or kt.get('points')) != 1:
+        raise ValueError("femtoscopy: azimuthal R2 at angles is for one pair K_T range")
+
+
 EVENT_FRACTION_ENTRY = {
     'compute': 'event_fraction',
     'requires': ['centrality.classes'],
@@ -808,6 +846,10 @@ def resolve(record):
                 or extract_differential_bins(record)[1]
                 or ((record.get("kinematic_range") or {}).get("y") or {}).get("mass") is not None):
             raise ValueError("mean_pT averaging events is implemented for one window (integrated)")
+    # Identical-pion femtoscopy from per-event HBT pair sums (analysis.hbt)
+    if record.get("observable_type") == "femtoscopy":
+        _check_femtoscopy(record)
+        return dict(FEMTOSCOPY_ENTRY)
     # The fraction of the cross section in each class: multiplicity
     # distributions in classes (ALICE's and CMS's P(N_ch/N_ch^0), ATLAS's
     # N_ch/N_ch^{5%}); other multiplicity_distribution records (detector-level
@@ -1406,6 +1448,8 @@ def extract_measurement_params(exp_rec):
         'trigger_pT': _kr_pT({'pT': exp_rec['trigger_pT']}) if exp_rec.get('trigger_pT') else None,
         # r_{n|n}(eta): the reference window at +-|eta_ref|
         'decorrelation_reference': exp_rec.get('decorrelation_reference'),
+        # femtoscopy (analysis.hbt): pair type, pair K_T, fit, azimuthal
+        'femtoscopy': _femtoscopy_params(exp_rec),
         # Experiment-defined centrality normalization (threshold_anchor) and
         # a detector efficiency for detector-level yields.
         'cent_normalization': cent.get('normalization'),
@@ -1586,6 +1630,36 @@ def axis_bins(axis):
     return []
 
 
+def _femtoscopy_params(exp_rec):
+    """A femtoscopy record's pair type, pair K_T (variable kT | mT; bins,
+    one range or points), fit and azimuthal block for analysis.hbt; None
+    for other records."""
+    if exp_rec.get('observable_type') != 'femtoscopy':
+        return None
+    pk = exp_rec.get('pair_kT') or {}
+    kt = {'variable': pk.get('variable', 'kT')}
+    if pk.get('points') is not None:
+        kt['points'] = [float(p) for p in pk['points']]
+    elif pk.get('bins'):
+        kt['bins'] = [(float(b['min']), float(b['max'])) for b in pk['bins']]
+    elif pk.get('min') is not None and pk.get('max') is not None:
+        kt['bins'] = [(float(pk['min']), float(pk['max']))]
+    az = exp_rec.get('azimuthal')
+    azp = None
+    if az:
+        plane = az.get('plane') or {}
+        pe = plane.get('eta') or {}
+        pp = plane.get('pT') or {}
+        azp = {k: az.get(k) for k in ('harmonic', 'quantity', 'denominator', 'scale', 'lambda') if k in az}
+        azp['plane'] = {'eta': (float(pe.get('min', -1.0)), float(pe.get('max', 1.0))),
+                        'pT': (float(pp.get('min', 0.0)), float(pp.get('max', 100.0)))}
+        if exp_rec.get('dimensionality') == 'differential_phi':
+            azp['angles'] = [0.5 * (float(b['min']) + float(b['max'])) for b in az.get('angle_bins') or []]
+    fit = dict(exp_rec.get('fit') or {})
+    return {'pair_type': exp_rec.get('pair_type'), 'frame': exp_rec.get('frame'), 'pair_kT': kt,
+            'fit': fit, 'azimuthal': azp}
+
+
 def extract_differential_bins(exp_rec):
     """Extract differential bins from a differential record (see axis_bins).
 
@@ -1599,6 +1673,19 @@ def extract_differential_bins(exp_rec):
     eta = kr.get('eta', {}) or {}
     y = kr.get('y', {}) or {}
     dim = exp_rec.get('dimensionality')
+    if exp_rec.get('observable_type') == 'femtoscopy':
+        # bins of the pair K_T (or m_T; points as zero-width bins) or of the
+        # pair azimuth relative to the plane (rad)
+        if dim == 'differential_kT':
+            pk = exp_rec.get('pair_kT') or {}
+            var = pk.get('variable', 'kT')
+            if pk.get('points') is not None:
+                return var, [(float(p), float(p)) for p in pk['points']], None
+            return var, [(float(b['min']), float(b['max'])) for b in pk.get('bins') or []], None
+        if dim == 'differential_phi':
+            return 'phi', [(float(b['min']), float(b['max']))
+                           for b in (exp_rec.get('azimuthal') or {}).get('angle_bins') or []], None
+        return None, [], None
     if dim == 'differential_pT':
         return 'pT', axis_bins(pT), (eta.get('min'), eta.get('max'))
     elif dim == 'differential_eta':
