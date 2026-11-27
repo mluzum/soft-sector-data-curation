@@ -2495,10 +2495,20 @@ def _prepare_vn2_partner(kind):
     return prepare
 
 
+# A 2D container is boost-invariant: every eta window holds the same
+# particles' distribution, so r_{n|n} = 1 and T_n = 0 identically.  Refused,
+# so that a constant with zero error never enters a comparison or an
+# emulator as a model result (until November 2026 they were computed).
+_NO_LONGITUDINAL = ("{} needs a 3D container: a boost-invariant (2D) container has no longitudinal "
+                    "decorrelation, so it would give {} identically")
+
+
 def _prepare_rnn(kind):
     def prepare(container, params):
         """r_{n|n}(eta) per |eta| bin, the reference at +-|eta_ref| (both
         orientations pooled; analysis.eta_regions.core_rnn)."""
+        if kind == '2d':
+            raise ValueError(_NO_LONGITUDINAL.format("r_{n|n}(eta)", "1"))
         from analysis.flow_pt import distinct
         harms = [int(h) for h in (params.get('harmonics') or [])]
         if len(harms) != 1:
@@ -2543,6 +2553,8 @@ def _prepare_tn(kind):
         """T_n{ba; dc} (analysis.eta_regions.core_tn): a, d the
         decorrelation reference at -|eta_ref| and +|eta_ref|, b, c the
         record's |eta| window at negative and positive eta."""
+        if kind == '2d':
+            raise ValueError(_NO_LONGITUDINAL.format("T_n", "0"))
         from analysis.eta_regions import TN_TERMS
         from analysis.flow_pt import distinct
         harms = [int(h) for h in (params.get('harmonics') or [])]

@@ -10,8 +10,10 @@ eta (ToyGenConfig.plane_eta_twist), on 3D grids (windows on cell edges):
   - the four-plane correlator T_2{ba; dc} (STAR's particle level, scalar-
     product analog) equals its expectation from the generated flow
     vectors, and is positive for a twist (all four planes turn one way);
-  - without the twist r_{2|2} = 1, T_2 = 0 and v_2{2}(eta) = sqrt(<v_2^2>),
-    2D and 3D;
+  - without the twist r_{2|2} = 1 and T_2 = 0 (3D), and v_2{2}(eta) =
+    sqrt(<v_2^2>) (2D and 3D);
+  - r_{2|2} and T_2 are refused on 2D containers (boost-invariant: 1 and 0
+    identically);
   - a bin without a reference segment is refused.
 Run: python3 tests/test_toy_mc_eta_regions.py
 """
@@ -197,14 +199,28 @@ def test_tn_3d():
 
 def test_no_twist():
     for kind in ('3d', '2d'):
-        v, e = run(rec_rnn(), kind, 0.0)
-        check(f'{kind}: r_2|2 = 1 without decorrelation', np.all(np.abs(v - 1) < 3 * e + 0.01), f'{v.round(4)}')
-        v, e = run(rec_tn(), kind, 0.0)
-        check(f'{kind}: T_2 = 0 without decorrelation', np.all(np.abs(v) < 3 * e + 0.01), f'{v.round(4)} +- {e.round(4)}')
+        if kind == '3d':
+            v, e = run(rec_rnn(), kind, 0.0)
+            check(f'{kind}: r_2|2 = 1 without decorrelation', np.all(np.abs(v - 1) < 3 * e + 0.01), f'{v.round(4)}')
+            v, e = run(rec_tn(), kind, 0.0)
+            check(f'{kind}: T_2 = 0 without decorrelation', np.all(np.abs(v) < 3 * e + 0.01),
+                  f'{v.round(4)} +- {e.round(4)}')
         v, e = run(rec_vn(), kind, 0.0)
         rms = np.sqrt(np.mean(_fx(0.0)['truth']['vn_ebe'][2] ** 2))
         check(f'{kind}: v2{{2}}(eta) = sqrt(<v2^2>) = {rms:.4f} without decorrelation',
               np.all(np.abs(v - rms) < 3 * e + 0.01 * rms), f'{v.round(4)} +- {e.round(4)}')
+
+
+def test_2d_refused():
+    from analysis.pipeline_dispatch import get_pipeline_entry
+    for name, rec in (('r_2|2', rec_rnn()), ('T_2', rec_tn())):
+        key = resolve(rec)['compute']
+        try:
+            get_pipeline_entry(key)['prepare_data_2d'](None, {})
+            ok = False
+        except ValueError as e:
+            ok = '3D container' in str(e)
+        check(f'refused on a 2D container: {name} ({key})', ok)
 
 
 if __name__ == '__main__':
