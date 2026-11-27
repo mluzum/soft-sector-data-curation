@@ -19,9 +19,14 @@ def _make_jacobian_list(pt_centers, masses, eta_min, eta_max):
     return jac
 
 
-def cut_qvectors(qv, eta_min, eta_max):
+def cut_qvectors(qv, eta_min, eta_max, harmonics=None):
+    """Qn in an eta window (per unit rapidity, the window's Jacobian, per
+    particlization) and the Jacobian.  `harmonics` (a slice) cuts only
+    those harmonic slots: the multiplicity needs slot 0 alone, and the full
+    array costs 11x the memory traffic (Pb-Pb, 40k events: 7.5 GB complex128
+    per window and record)."""
     jac = _make_jacobian_list(qv.pt_centers, qv.masses, eta_min, eta_max)
-    Qn = qv.Qn.astype(np.complex128)
+    Qn = (qv.Qn if harmonics is None else qv.Qn[:, :, harmonics, :]).astype(np.complex128)
     Qn /= 2.0 * qv.rap_max  # per-rapidity normalization
     jac_expanded = jac[np.newaxis, :, np.newaxis, :]
     Qn *= jac_expanded

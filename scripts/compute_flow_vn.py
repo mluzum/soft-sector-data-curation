@@ -60,7 +60,7 @@ def compute_charged_mult(qv, eta_min, eta_max, pt_min=0.0, pt_max=None):
     Returns accumulated (per-hydro-event) Q0 for charged hadrons.
     Used for centrality sorting + Poisson-fluctuation mean.
     """
-    Qn_cut, _ = cut_qvectors(qv, eta_min, eta_max)
+    Qn_cut, _ = cut_qvectors(qv, eta_min, eta_max, harmonics=slice(0, 1))
     if pt_max is None:
         pt_max = qv.pt_bin_edges[-1]
     lo, hi = _pt_slice(qv, pt_min, pt_max)
